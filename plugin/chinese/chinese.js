@@ -50,7 +50,7 @@ function setCookie(name, value){
 	   var LargeExpDate = new Date ();
 	   LargeExpDate.setTime(LargeExpDate.getTime() + (expires*1000*3600*24));
 	}
-	document.cookie = name + "=" + escape (value)+((expires == null) ? "" : ("; expires=" +LargeExpDate.toGMTString()));
+	document.cookie = name + "=" + escape (value)+((expires == null) ? "" : ("; expires=" +LargeExpDate.toGMTString())) + "; SameSite=Lax; path=/";
 }
 function getCookie(Name){
 	var search = Name + "=";

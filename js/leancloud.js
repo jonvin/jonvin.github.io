@@ -203,6 +203,12 @@ function showLikes(Counter) {
     );
 }
 
+function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+}
+
 function topNPost(Counter, limitCount) {
     var visitors = 0,
         title = "",
@@ -221,9 +227,29 @@ function topNPost(Counter, limitCount) {
                         url = temporaryV.get('url'),
                         title = temporaryV.get('title'),
                         visitors = temporaryV.get('visitors');
-                    var topNumber = i + 1,     
-                        topContent = "<ul class='topN-post-list'>" + "<li class='topN-post-item'>"  +"<span class='item-topNumber'>" + "TOP" + topNumber + "</span>" + "<a class='item-title' href='" + url + "'>" + title + "</a>"+ "<i class='item-visitors'>" + "【文章热度:" + visitors + "℃】" + "</i>" + "</li>" + "</ul>";     
-                    $("#topN").append(topContent);
+                    var safeUrl = escapeHtml(url),
+                        safeTitle = escapeHtml(title),
+                        safeVisitors = parseInt(visitors, 10) || 0;
+                    var topNumber = i + 1;
+                    var li = document.createElement('li');
+                    li.className = 'topN-post-item';
+                    var span = document.createElement('span');
+                    span.className = 'item-topNumber';
+                    span.textContent = 'TOP' + topNumber;
+                    var a = document.createElement('a');
+                    a.className = 'item-title';
+                    a.href = safeUrl;
+                    a.textContent = safeTitle;
+                    var em = document.createElement('i');
+                    em.className = 'item-visitors';
+                    em.textContent = '【文章热度:' + safeVisitors + '℃】';
+                    li.appendChild(span);
+                    li.appendChild(a);
+                    li.appendChild(em);
+                    var ul = document.createElement('ul');
+                    ul.className = 'topN-post-list';
+                    ul.appendChild(li);
+                    document.getElementById('topN').appendChild(ul);
                 }
                         
                 var	topTitleId = '.topN-title',
@@ -293,7 +319,7 @@ function addCookieById(cname, id, exdays) {
     var d = new Date();
     d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
     var expires = "expires=" + d.toGMTString();
-    document.cookie = cname + "=" + cvalue + "; " + expires;
+    document.cookie = cname + "=" + cvalue + "; " + expires + "; SameSite=Lax; path=/";
 }
 
 //调用函数add或者show数据
