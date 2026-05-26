@@ -1,4 +1,7 @@
 var themeLocalSearch = function({search_path, zip_Path, version_Path, input_Trigger, top_N}) {
+    function escapeHtmlAttr(str) {
+        return str.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
     // Popup Window;
     var isfetched = false,
         isXml = true;
@@ -257,14 +260,15 @@ var themeLocalSearch = function({search_path, zip_Path, version_Path, input_Trig
 
                         var resultItem = '';
 
+                        var safeUrl = escapeHtmlAttr(articleUrl);
                         if (slicesOfTitle.length != 0) {
-                            resultItem += "<li><a target='_blank' href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                            resultItem += "<li><a target='_blank' rel='noopener noreferrer' href='" + safeUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
                         } else {
-                            resultItem += "<li><a target='_blank' href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                            resultItem += "<li><a target='_blank' rel='noopener noreferrer' href='" + safeUrl + "' class='search-result-title'>" + title + "</a>";
                         }
 
                         slicesOfContent.forEach(function(slice) {
-                            resultItem += "<a target='_blank' href='" + articleUrl + "'>" +
+                            resultItem += "<a target='_blank' rel='noopener noreferrer' href='" + safeUrl + "'>" +
                                 "<p class=\"search-result-content\">" + highlightKeyword(content, slice) +
                                 "...</p>" + "</a>";
                         });
